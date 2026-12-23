@@ -19,6 +19,12 @@ asarUnpack:
   - node_modules/ffmpeg-static/**
   - node_modules/ffprobe-static/**
 
+# Tag builds in CI publish a public GitHub Release directly
+# (electron-builder defaults to "draft" otherwise).
+publish:
+  provider: github
+  releaseType: release
+
 npmRebuild: false
 afterPack: scripts/after-pack.cjs
 
