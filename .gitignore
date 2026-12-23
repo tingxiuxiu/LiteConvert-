@@ -240,6 +240,11 @@ build/icon.icns
 !build/icon.png
 !build/icon.ico
 
+# The Python template's generic `lib/` rule above also matches src/lib,
+# which contains renderer source code — explicitly keep it tracked.
+!src/lib/
+!src/lib/**
+
 # Logs
 npm-debug.log*
 yarn-debug.log*
