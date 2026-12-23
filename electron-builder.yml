@@ -1,0 +1,91 @@
+appId: com.liteconvert.app
+productName: LiteConvert
+copyright: Copyright © 2026 LiteConvert
+
+directories:
+  output: release
+  buildResources: build
+
+files:
+  - electron/**/*
+  - dist/renderer/**/*
+  - shared/**/*
+  - package.json
+  - "!**/*.map"
+
+asar: true
+asarUnpack:
+  # Native FFmpeg binaries must live outside app.asar to be executable.
+  - node_modules/ffmpeg-static/**
+  - node_modules/ffprobe-static/**
+
+npmRebuild: false
+afterPack: scripts/after-pack.cjs
+
+win:
+  icon: build/icon.ico
+  target:
+    - target: nsis
+      arch: [x64]
+    - target: portable
+      arch: [x64]
+  artifactName: ${productName}-${version}-windows-${arch}.${ext}
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowElevation: true
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: LiteConvert
+  deleteAppDataOnUninstall: false
+
+portable:
+  artifactName: ${productName}-${version}-windows-portable-${arch}.${ext}
+
+mac:
+  icon: build/icon.icns
+  category: public.app-category.video
+  hardenedRuntime: false
+  gatekeeperAssess: false
+  target:
+    - target: dmg
+      arch: [x64, arm64]
+    - target: zip
+      arch: [x64, arm64]
+  artifactName: ${productName}-${version}-mac-${arch}.${ext}
+
+dmg:
+  title: ${productName}-${version}
+  artifactName: ${productName}-${version}-mac-${arch}.dmg
+
+linux:
+  icon: build/icon.png
+  syncDesktopName: true
+  category: AudioVideo
+  maintainer: LiteConvert Team <support@liteconvert.app>
+  vendor: LiteConvert
+  synopsis: Modern cross-platform audio & video converter powered by FFmpeg
+  target:
+    - target: AppImage
+      arch: [x64]
+    - target: deb
+      arch: [x64]
+  artifactName: ${productName}-${version}-linux-${arch}.${ext}
+
+appImage:
+  artifactName: ${productName}-${version}-linux-${arch}.AppImage
+
+deb:
+  priority: optional
+  depends:
+    - libgtk-3-0
+    - libnotify4
+    - libnss3
+    - libxss1
+    - libxtst6
+    - xdg-utils
+    - libatspi2.0-0
+    - libdrm2
+    - libgbm1

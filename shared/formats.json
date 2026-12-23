@@ -1,0 +1,127 @@
+{
+  "audio": [
+    {
+      "id": "mp3",
+      "label": "MP3",
+      "ext": "mp3",
+      "kind": "audio",
+      "badge": "通用",
+      "description": "兼容性最好的有损音频格式，适合任何设备",
+      "quality": { "type": "bitrate", "options": [128, 192, 256, 320], "default": 192, "unit": "kbps" }
+    },
+    {
+      "id": "m4a",
+      "label": "M4A / AAC",
+      "ext": "m4a",
+      "kind": "audio",
+      "badge": "Apple",
+      "description": "iTunes / iPhone 原生格式，音质优于同码率 MP3",
+      "quality": { "type": "bitrate", "options": [128, 192, 256], "default": 192, "unit": "kbps" }
+    },
+    {
+      "id": "aac",
+      "label": "AAC",
+      "ext": "aac",
+      "kind": "audio",
+      "badge": "高清",
+      "description": "先进音频编码，广泛用于视频与流媒体",
+      "quality": { "type": "bitrate", "options": [128, 192, 256], "default": 192, "unit": "kbps" }
+    },
+    {
+      "id": "flac",
+      "label": "FLAC",
+      "ext": "flac",
+      "kind": "audio",
+      "badge": "无损",
+      "description": "无损压缩音频，完美保留原始音质",
+      "quality": { "type": "none" }
+    },
+    {
+      "id": "wav",
+      "label": "WAV",
+      "ext": "wav",
+      "kind": "audio",
+      "badge": "无损",
+      "description": "未压缩 PCM 音频，体积较大，适合后期制作",
+      "quality": { "type": "none" }
+    },
+    {
+      "id": "ogg",
+      "label": "OGG Vorbis",
+      "ext": "ogg",
+      "kind": "audio",
+      "badge": "开源",
+      "description": "开源免专利音频格式，游戏行业常用",
+      "quality": { "type": "bitrate", "options": [128, 192, 256], "default": 192, "unit": "kbps" }
+    },
+    {
+      "id": "opus",
+      "label": "OPUS",
+      "ext": "opus",
+      "kind": "audio",
+      "badge": "新生代",
+      "description": "低码率高音质，语音与网络传输首选",
+      "quality": { "type": "bitrate", "options": [64, 96, 128, 160], "default": 128, "unit": "kbps" }
+    }
+  ],
+  "video": [
+    {
+      "id": "mp4",
+      "label": "MP4",
+      "ext": "mp4",
+      "kind": "video",
+      "badge": "推荐",
+      "description": "H.264 + AAC，全平台 / 手机 / 电视通用",
+      "quality": { "type": "video", "resolutions": ["source", "1080", "720", "480"], "defaultResolution": "source", "levels": ["high", "balanced", "compact"], "defaultLevel": "balanced" }
+    },
+    {
+      "id": "mkv",
+      "label": "MKV",
+      "ext": "mkv",
+      "kind": "video",
+      "badge": "高清",
+      "description": "Matroska 封装，适合高清电影与多音轨",
+      "quality": { "type": "video", "resolutions": ["source", "1080", "720", "480"], "defaultResolution": "source", "levels": ["high", "balanced", "compact"], "defaultLevel": "balanced" }
+    },
+    {
+      "id": "webm",
+      "label": "WebM",
+      "ext": "webm",
+      "kind": "video",
+      "badge": "网页",
+      "description": "VP9 + Opus，HTML5 网页视频与上传首选",
+      "quality": { "type": "video", "resolutions": ["source", "1080", "720", "480"], "defaultResolution": "source", "levels": ["high", "balanced", "compact"], "defaultLevel": "balanced" }
+    },
+    {
+      "id": "mov",
+      "label": "MOV",
+      "ext": "mov",
+      "kind": "video",
+      "badge": "Apple",
+      "description": "QuickTime 格式，macOS / iOS 与剪辑软件友好",
+      "quality": { "type": "video", "resolutions": ["source", "1080", "720", "480"], "defaultResolution": "source", "levels": ["high", "balanced", "compact"], "defaultLevel": "balanced" }
+    },
+    {
+      "id": "avi",
+      "label": "AVI",
+      "ext": "avi",
+      "kind": "video",
+      "badge": "经典",
+      "description": "经典 Windows 视频格式，兼容老旧设备与播放机",
+      "quality": { "type": "video", "resolutions": ["source", "1080", "720", "480"], "defaultResolution": "source", "levels": ["high", "balanced", "compact"], "defaultLevel": "balanced" }
+    },
+    {
+      "id": "gif",
+      "label": "GIF 动图",
+      "ext": "gif",
+      "kind": "video",
+      "badge": "动图",
+      "description": "将视频片段转为循环 GIF 动态图片",
+      "quality": { "type": "gif", "widths": [320, 480, 720], "defaultWidth": 480, "fps": [10, 12, 15, 20], "defaultFps": 12 }
+    }
+  ],
+  "sourceExtensions": {
+    "audio": ["mp3", "wav", "flac", "aac", "m4a", "ogg", "oga", "opus", "wma", "aiff", "aif", "amr", "ac3", "mka", "ape", "m4b"],
+    "video": ["mp4", "mkv", "mov", "avi", "webm", "flv", "wmv", "m4v", "mpg", "mpeg", "3gp", "3g2", "ts", "mts", "m2ts", "rmvb", "rm", "f4v", "vob", "ogv", "dv"]
+  }
+}
